@@ -13,12 +13,12 @@ public class IncidenteDAOImpl extends AbstractDAO<Incidente>{
     //sql
     private static final String SQL_INSERT =
             "INSERT INTO INCIDENTES " +
-                    "(CODIGO_INCIDENTE, FECHA_DETECCION, ESTADO, FK_SOC_ID, AUTOR_EXAMEN) " +
-                    "VALUES (?, ?, ?, ?, ?)";
+                    "(CODIGO_INCIDENTE, TIPO_INCIDENTE, FECHA_DETECCION, ESTADO, FK_SOC_ID, AUTOR_EXAMEN) " +
+                    "VALUES (?, ?, ?, ?, ?,?)";
 
     private static final String SQL_UPDATE =
             "UPDATE INCIDENTES SET " +
-                    "CODIGO_INCIDENTE=?, FECHA_DETECCION=?, " +
+                    "CODIGO_INCIDENTE=?, TIPO_INCIDENTE, FECHA_DETECCION=?, " +
                     "ESTADO=?, FK_SOC_ID=? " +
                     "WHERE ID=?";
 
@@ -37,7 +37,7 @@ public class IncidenteDAOImpl extends AbstractDAO<Incidente>{
     // TEST 6 — INNER JOIN entre MUESTRAS e INFORMES (relación 1:1)
     private static final String SQL_FIND_WITH_INFORME =
             "SELECT " +
-                    "M.ID, M.CODIGO_INCIDENTE, M.FECHA_DETECCION, M.ESTADO, " +
+                    "M.ID, M.CODIGO_INCIDENTE, TIPO_INCIDENTE, M.FECHA_DETECCION, M.ESTADO, " +
                     "I.ID AS INF_ID, I.MALWARE_DETECTADO, I.NIVEL_SEVERIDAD, I.CONCLUSION " +
                     "FROM INCIDENTES M " +
                     "INNER JOIN INFORMES_INCIDENTES I ON I.FK_INCIDENTE_ID = M.ID " +
@@ -46,7 +46,7 @@ public class IncidenteDAOImpl extends AbstractDAO<Incidente>{
     // BONUS — MUESTRAS_PELIGROSAS (doble INNER JOIN)
     private static final String SQL_MUESTRAS_PELIGROSAS =
             "SELECT " +
-                    "M.ID, M.CODIGO_INCIDENTE, M.FECHA_DETECCION, M.ESTADO, " +
+                    "M.ID, M.CODIGO_INCIDENTE, TIPO_INCIDENTE, M.FECHA_DETECCION, M.ESTADO, " +
                     "C.ID AS CEN_ID, C.NOMBRE AS CEN_NOMBRE, C.PAIS, C.NIVEL_SEGURIDAD, " +
                     "I.ID AS INF_ID, I.MALWARE_DETECTADO, I.NIVEL_SEVERIDAD, I.CONCLUSION " +
                     "FROM INCIDENTES M " +
